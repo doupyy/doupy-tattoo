@@ -105,6 +105,12 @@
       min-width: 180px;
     }
 
+    .button:disabled{
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .button .btn-text{ position:relative; z-index:2; }
 
     .button::after{
@@ -117,8 +123,8 @@
       z-index:1;
     }
 
-    .button:hover{ transform: scale(1.05); box-shadow: 0 0 30px rgba(0,170,255,0.55); }
-    .button:hover::after{ left:0; }
+    .button:hover:not(:disabled){ transform: scale(1.05); box-shadow: 0 0 30px rgba(0,170,255,0.55); }
+    .button:hover:not(:disabled)::after{ left:0; }
 
     .button-secondary{
       background: rgba(0,0,0,0.45);
@@ -212,8 +218,8 @@
       padding: 76px 14px 40px;
     }
 
-    .year-modal.is-open, .gallery-modal.is-open, .price-modal.is-open, .booking-modal.is-open { 
-      display: block; 
+    .year-modal.is-open, .gallery-modal.is-open, .price-modal.is-open, .booking-modal.is-open {
+      display: block;
     }
 
     .price-card, .booking-card {
@@ -239,6 +245,12 @@
       flex-direction: column;
       gap: 14px;
       text-align: left;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .form-group {
@@ -271,12 +283,40 @@
       box-shadow: 0 0 12px rgba(51, 204, 255, 0.4);
     }
 
-    .form-note {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 4px;
-      text-align: center;
-      line-height: 1.5;
+    .slots-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .slot-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(51, 204, 255, 0.4);
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+
+    .slot-btn:hover {
+      border-color: var(--accent2);
+      background: rgba(0, 136, 255, 0.25);
+    }
+
+    .slot-btn.is-selected {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(51, 204, 255, 0.45);
+    }
+
+    .slots-hint {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.75);
     }
 
     .form-result {
@@ -501,6 +541,7 @@
       .hero{ padding: 22px 14px; }
       .hero-buttons{ flex-direction: column; }
       .button{ width: 100%; max-width: 360px; min-width: 0; }
+      .form-row-2{ grid-template-columns: 1fr; }
       .gallery-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lb-prev,.lb-next{ width:48px; height:48px; font-size:22px; }
       .lb-close{ width:46px; height:46px; font-size:20px; }
@@ -581,7 +622,8 @@
         <!-- Web3Forms Key & Settings -->
         <input type="hidden" name="access_key" value="d15fb3df-b3ff-43f2-a285-6cda06f027ef">
         <input type="hidden" name="subject" value="Nová rezervace tetování - DOUPY Tattoo">
-        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+        <!-- Honeypot pole pro Worker -->
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none;">
 
         <div class="form-group">
           <label for="name">Jméno a příjmení *</label>
@@ -594,13 +636,37 @@
         </div>
 
         <div class="form-group">
-          <label for="phone">Telefonní číslo *</label>
-          <input type="tel" id="phone" name="phone" required placeholder="+420 123 456 789" class="form-input">
+          <label for="phone">Telefon / Instagram handle</label>
+          <input type="text" id="phone" name="phone_or_ig" placeholder="+420 123 456 789 nebo @vaš_ig" class="form-input">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="bookingDate">Datum *</label>
+            <input type="date" id="bookingDate" name="booking_date" required class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="durationMinutes">Předpokládaná délka *</label>
+            <select id="durationMinutes" name="durationMinutes" class="form-input">
+              <option value="60" selected>60 min (1 hod)</option>
+              <option value="90">90 min (1,5 hod)</option>
+              <option value="120">120 min (2 hod)</option>
+              <option value="150">150 min (2,5 hod)</option>
+              <option value="180">180 min (3 hod)</option>
+              <option value="240">240 min (4 hod)</option>
+              <option value="300">300 min (5 hod)</option>
+              <option value="360">360 min (6 hod)</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-group">
-          <label for="date">Preferovaný termín / měsíc</label>
-          <input type="text" id="date" name="preferred_date" placeholder="Např. polovina října / pátky odpoledne" class="form-input">
+          <label>Volný čas začátku *</label>
+          <input type="hidden" id="selectedSlotStart" name="start" required>
+          <div id="slotsContainer" class="slots-box">
+            <span class="slots-hint">Vyber datum a délku pro načtení volných časů.</span>
+          </div>
         </div>
 
         <div class="form-group">
@@ -608,11 +674,7 @@
           <textarea id="message" name="message" rows="4" required placeholder="Co bys chtěl/a vytetovat, přibližná velikost v cm a místo na těle..." class="form-input"></textarea>
         </div>
 
-        <p class="form-note">
-          Zadaný termín je orientační. Jakmile zkontroluji motiv a časovou náročnost, ozvu se ti na telefonní číslo s potvrzením nebo návrhem alternativních termínů.
-        </p>
-
-        <button class="button" type="submit" id="submitBookingBtn" style="width: 100%; margin-top: 6px;">
+        <button class="button" type="submit" id="submitBookingBtn" style="width: 100%; margin-top: 10px;">
           <span class="btn-text" id="submitBtnText">Odeslat rezervaci</span>
         </button>
 
@@ -676,6 +738,8 @@
   </div>
 
   <script>
+    const WORKER_URL = 'https://doupy-tattoo-booking.doupytattoo-api.workers.dev';
+
     // Nastavení počtu fotek pro každý rok:
     const IMAGE_SETS = {
       "2025": { count: 20, folder: "2025" },
@@ -710,6 +774,10 @@
     const bookingModal = document.getElementById('bookingModal');
     const closeBookingBtn = document.getElementById('closeBookingBtn');
     const bookingForm = document.getElementById('bookingForm');
+    const bookingDateInput = document.getElementById('bookingDate');
+    const durationSelect = document.getElementById('durationMinutes');
+    const selectedSlotInput = document.getElementById('selectedSlotStart');
+    const slotsContainer = document.getElementById('slotsContainer');
     const bookingResult = document.getElementById('bookingResult');
     const submitBookingBtn = document.getElementById('submitBookingBtn');
     const submitBtnText = document.getElementById('submitBtnText');
@@ -724,6 +792,7 @@
     let currentIndex = 0;
     let touchStartX = 0;
     let touchStartY = 0;
+    let slotsRequestToken = 0;
 
     function renderGallery(){
       galleryGrid.innerHTML = '';
@@ -782,10 +851,22 @@
       unlockScroll();
     }
 
+    function getTomorrowIsoDate(){
+      const d = new Date(Date.now() + 24 * 3600 * 1000);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     function openBooking(){
       bookingModal.classList.add('is-open');
       bookingModal.setAttribute('aria-hidden', 'false');
       lockScroll();
+      if (!bookingDateInput.value) {
+        bookingDateInput.value = getTomorrowIsoDate();
+      }
+      loadAvailableSlots();
     }
 
     function closeBooking(){
@@ -829,6 +910,56 @@
       updateLightbox();
     }
 
+    async function loadAvailableSlots(){
+      const date = bookingDateInput.value;
+      const duration = durationSelect.value;
+      selectedSlotInput.value = '';
+      slotsContainer.innerHTML = '';
+
+      if (!date) {
+        slotsContainer.innerHTML = '<span class="slots-hint">Vyber datum pro načtení volných časů.</span>';
+        return;
+      }
+
+      const token = ++slotsRequestToken;
+      slotsContainer.innerHTML = '<span class="slots-hint">Načítám volné časy...</span>';
+
+      try {
+        const url = `${WORKER_URL}/availability?date=${encodeURIComponent(date)}&durationMinutes=${encodeURIComponent(duration)}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (token !== slotsRequestToken) return;
+
+        if (!resp.ok || !data.ok) {
+          slotsContainer.innerHTML = `<span class="slots-hint">${data.error || 'Nepodařilo se načíst časy.'}</span>`;
+          return;
+        }
+
+        if (!Array.isArray(data.slots) || data.slots.length === 0) {
+          slotsContainer.innerHTML = '<span class="slots-hint">Pro toto datum a délku nejsou žádné volné časy.</span>';
+          return;
+        }
+
+        data.slots.forEach((slot) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slot-btn';
+          btn.textContent = slot.label;
+          btn.dataset.start = slot.start;
+          btn.addEventListener('click', () => {
+            slotsContainer.querySelectorAll('.slot-btn').forEach(el => el.classList.remove('is-selected'));
+            btn.classList.add('is-selected');
+            selectedSlotInput.value = slot.start;
+            bookingResult.style.display = 'none';
+          });
+          slotsContainer.appendChild(btn);
+        });
+      } catch (err) {
+        if (token !== slotsRequestToken) return;
+        slotsContainer.innerHTML = '<span class="slots-hint">Chyba připojení při načítání volných časů.</span>';
+      }
+    }
+
     // --- Events ---
     openGalleryBtn.addEventListener('click', openYearPicker);
 
@@ -859,46 +990,88 @@
     closeBookingBtn.addEventListener('click', closeBooking);
     bookingModal.addEventListener('click', (e) => { if (e.target === bookingModal) closeBooking(); });
 
-    // API Odeslání rezervačního formuláře
-    bookingForm.addEventListener('submit', function(e) {
+    bookingDateInput.addEventListener('change', loadAvailableSlots);
+    durationSelect.addEventListener('change', loadAvailableSlots);
+
+    // Odeslání rezervace do Cloudflare Workeru (+ notifikace přes Web3Forms)
+    bookingForm.addEventListener('submit', async function(e) {
       e.preventDefault();
-      submitBtnText.textContent = 'Odesílám...';
-      submitBookingBtn.disabled = true;
       bookingResult.style.display = 'none';
 
-      const formData = new FormData(bookingForm);
-      const object = Object.fromEntries(formData);
-      const json = JSON.stringify(object);
-
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: json
-      })
-      .then(async (response) => {
-        let res = await response.json();
-        bookingResult.style.display = 'block';
-        if (response.status === 200) {
-          bookingResult.className = 'form-result success';
-          bookingResult.textContent = '✔ Rezervace byla úspěšně odeslána! Ozvu se ti co nejdříve.';
-          bookingForm.reset();
-        } else {
-          bookingResult.className = 'form-result error';
-          bookingResult.textContent = res.message || 'Chyba při odesílání formuláře.';
-        }
-      })
-      .catch(error => {
+      if (!selectedSlotInput.value) {
         bookingResult.style.display = 'block';
         bookingResult.className = 'form-result error';
-        bookingResult.textContent = 'Něco se nepokazilo. Zkontroluj připojení a zkuste to znovu.';
-      })
-      .then(function() {
+        bookingResult.textContent = 'Vyber prosím některý z volných časů.';
+        return;
+      }
+
+      submitBtnText.textContent = 'Odesílám...';
+      submitBookingBtn.disabled = true;
+
+      const formData = new FormData(bookingForm);
+      const name = String(formData.get('name') || '').trim();
+      const email = String(formData.get('email') || '').trim();
+      const phone = String(formData.get('phone_or_ig') || '').trim();
+      const durationMinutes = Number(formData.get('durationMinutes'));
+      const start = String(formData.get('start') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+      const website = String(formData.get('website') || '');
+
+      try {
+        const workerResp = await fetch(`${WORKER_URL}/book`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            phone,
+            durationMinutes,
+            start,
+            message,
+            website
+          })
+        });
+        const workerData = await workerResp.json();
+
+        bookingResult.style.display = 'block';
+        if (!workerResp.ok || !workerData.ok) {
+          bookingResult.className = 'form-result error';
+          bookingResult.textContent = workerData.error || 'Rezervaci se nepodařilo vytvořit.';
+          if (workerResp.status === 409) {
+            await loadAvailableSlots();
+          }
+          return;
+        }
+
+        // Zároveň pošleme e-mail přes Web3Forms (neblokuje úspěch rezervace v kalendáři)
+        const w3fPayload = {
+          access_key: String(formData.get('access_key') || ''),
+          subject: String(formData.get('subject') || 'Nová rezervace tetování - DOUPY Tattoo'),
+          name,
+          email,
+          phone_or_ig: phone || 'Neuvedeno',
+          preferred_date: `${bookingDateInput.value} (${new Date(start).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' })}, ${durationMinutes} min)`,
+          message
+        };
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(w3fPayload)
+        }).catch(() => {});
+
+        bookingResult.className = 'form-result success';
+        bookingResult.textContent = '✔ Rezervace je zapsaná v kalendáři! Ozvu se ti co nejdříve.';
+        bookingForm.reset();
+        bookingDateInput.value = getTomorrowIsoDate();
+        await loadAvailableSlots();
+      } catch (error) {
+        bookingResult.style.display = 'block';
+        bookingResult.className = 'form-result error';
+        bookingResult.textContent = 'Něco se pokazilo. Zkontroluj připojení a zkus to znovu.';
+      } finally {
         submitBtnText.textContent = 'Odeslat rezervaci';
         submitBookingBtn.disabled = false;
-      });
+      }
     });
 
     lbClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
