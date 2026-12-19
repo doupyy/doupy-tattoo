@@ -549,6 +549,60 @@
       .year-buttons{ flex-direction: column; }
       .year-buttons .button{ width: 100%; max-width: 360px; }
     }
+
+    /* DOUPY account + rewards: additive styles, original page layout remains intact */
+    .account-trigger{position:absolute;top:14px;right:14px;min-width:0;width:46px;height:46px;padding:0;display:grid;place-items:center;font-size:1.15rem;border:1px solid rgba(51,204,255,.35);background:rgba(0,0,0,.52);border-radius:50%;z-index:5}
+    .account-trigger::after{display:none}
+    .account-trigger:hover:not(:disabled){transform:scale(1.05)}
+    .hero{position:relative}
+    .account-modal{position:fixed;inset:0;display:none;z-index:9200;background:rgba(0,0,0,.88);overflow:auto;padding:76px 14px 36px;backdrop-filter:blur(8px)}
+    .account-modal.is-open{display:block;animation:modalFade .22s ease both}
+    .account-card{width:min(560px,100%);margin:0 auto;padding:24px 20px;border-radius:20px;background:rgba(5,10,16,.94);border:1px solid rgba(51,204,255,.22);box-shadow:0 18px 70px rgba(0,0,0,.5),0 0 28px rgba(0,170,255,.12);text-align:left}
+    .account-heading{text-align:center;font-size:1.4rem;margin-bottom:6px}
+    .account-sub{text-align:center;color:rgba(255,255,255,.68);font-size:.92rem;margin-bottom:20px}
+    .account-tabs{display:flex;gap:8px;margin-bottom:18px}
+    .account-tab{flex:1;padding:10px;border:1px solid rgba(51,204,255,.25);border-radius:999px;background:rgba(255,255,255,.04);color:#fff;cursor:pointer;transition:background .18s ease,transform .18s ease}
+    .account-tab.active{background:rgba(0,136,255,.28);border-color:rgba(51,204,255,.7)}
+    .account-form{display:flex;flex-direction:column;gap:12px}
+    .account-form .button{width:100%;margin-top:4px}
+    .account-message{min-height:20px;text-align:center;font-size:.9rem;color:rgba(255,255,255,.72)}
+    .account-message.error{color:#ff858d}.account-message.success{color:#61e6a1}
+    .account-profile{display:none}.account-profile.visible{display:block}
+    .account-user{padding:14px;border-radius:14px;background:rgba(255,255,255,.045);margin:12px 0 16px}
+    .account-user strong{display:block;font-size:1.05rem}.account-user small{color:rgba(255,255,255,.62)}
+    .reward-progress{padding:16px;border-radius:16px;background:rgba(0,136,255,.09);border:1px solid rgba(51,204,255,.2);margin-bottom:16px}
+    .reward-progress-top{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;margin-bottom:10px}
+    .progress-track{height:8px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#0088ff,#33ccff);border-radius:20px;transition:width .5s ease}
+    .reward-spin-btn{width:100%;margin:4px 0 14px}
+    .reward-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .reward-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,.045);font-size:.9rem}
+    .reward-item small{display:block;color:rgba(255,255,255,.55);margin-top:3px}
+    .reward-code{font-family:ui-monospace,monospace;color:#62d8ff;letter-spacing:.04em;white-space:nowrap}
+    .wheel-modal{position:fixed;inset:0;display:none;z-index:9400;background:rgba(0,0,0,.92);padding:70px 14px 30px;overflow:auto;backdrop-filter:blur(10px)}
+    .wheel-modal.is-open{display:flex;align-items:center;justify-content:center;animation:modalFade .2s ease both}
+    .wheel-card{width:min(500px,100%);padding:24px 18px;border-radius:22px;background:rgba(5,10,16,.97);border:1px solid rgba(51,204,255,.24);text-align:center;box-shadow:0 0 45px rgba(0,136,255,.14)}
+    .wheel-wrap{width:min(310px,78vw);aspect-ratio:1;margin:20px auto 16px;position:relative;display:grid;place-items:center}
+    .wheel-pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:27px solid #fff;filter:drop-shadow(0 2px 4px #000)}
+    .wheel-disc{width:100%;height:100%;border-radius:50%;border:7px solid rgba(255,255,255,.88);box-shadow:0 0 0 5px rgba(0,136,255,.28),0 10px 35px rgba(0,0,0,.5);background:conic-gradient(#087de0 0deg 144deg,#0d253c 144deg 234deg,#10a9ce 234deg 288deg,#153f69 288deg 324deg,#0062ad 324deg 349.2deg,#16466d 349.2deg 360deg);transition:transform 4.2s cubic-bezier(.12,.72,.12,1);display:grid;place-items:center}
+    .wheel-center{width:72px;height:72px;border-radius:50%;background:#07111d;border:3px solid rgba(255,255,255,.85);display:grid;place-items:center;font-weight:900;box-shadow:0 0 18px rgba(0,0,0,.6)}
+    .wheel-result{min-height:52px;font-size:1.15rem;font-weight:800;margin:12px 0}
+    .wheel-odds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;text-align:left;font-size:.78rem;color:rgba(255,255,255,.66);margin:10px 0 16px}
+    .wheel-odds span{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.045)}
+    .wheel-odds b{color:#62d8ff;white-space:nowrap}
+    .wheel-note{font-size:.82rem;line-height:1.5;color:rgba(255,255,255,.58)}
+    .skeleton{position:relative;overflow:hidden;background:rgba(255,255,255,.08);border-radius:8px;color:transparent!important}
+    .skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shimmer 1.15s infinite}
+    @keyframes shimmer{100%{transform:translateX(100%)}}
+    @keyframes modalFade{from{opacity:0}to{opacity:1}}
+    button,.button,.slot-btn{ -webkit-tap-highlight-color:transparent; }
+    .button:active:not(:disabled),.slot-btn:active,.modal-close:active,.modal-back:active,.lb-btn:active,.account-tab:active{transform:scale(.94)!important;transition:transform 80ms ease!important}
+    .button:focus-visible,.slot-btn:focus-visible,.account-trigger:focus-visible{outline:2px solid #66e0ff;outline-offset:3px}
+    .instant-tick{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#27c982;color:#06150e;font-size:13px;font-weight:900;margin-left:6px;animation:tickPop .28s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes tickPop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+    @media(prefers-reduced-motion:reduce){.skeleton::after,.instant-tick,.wheel-disc{animation:none!important;transition:none!important}}
+    @media(max-width:640px){.wheel-odds{grid-template-columns:1fr}.account-trigger{top:10px;right:10px;width:42px;height:42px}.hero{padding-top:62px}.account-card{padding:22px 15px}.reward-item{align-items:flex-start;flex-direction:column}.reward-code{white-space:normal}}
+
   </style>
 </head>
 
@@ -557,6 +611,7 @@
     <div class="container">
 
       <section class="hero" aria-label="Úvod">
+        <button class="button button-secondary account-trigger" type="button" id="openAccountBtn" aria-label="Můj účet" title="Můj účet">◎</button>
         <h1>DOUPY Tattoo Artist</h1>
         <p class="subtitle">Precizní práce • Originální designy • Profesionální péče</p>
 
@@ -683,6 +738,57 @@
     </div>
   </div>
 
+
+  <!-- Customer account / DOUPY Rewards -->
+  <div class="account-modal" id="accountModal" aria-hidden="true">
+    <button class="modal-close" type="button" id="closeAccountBtn" aria-label="Zavřít">✖</button>
+    <section class="account-card">
+      <h2 class="account-heading">DOUPY account</h2>
+      <p class="account-sub">Tvůj profil, rezervace a odměny na jednom místě.</p>
+      <div id="authPanel">
+        <div class="account-tabs">
+          <button type="button" class="account-tab active" id="loginTab">Přihlášení</button>
+          <button type="button" class="account-tab" id="registerTab">Vytvořit účet</button>
+        </div>
+        <form class="account-form" id="authForm">
+          <div class="form-group" id="authNameGroup" hidden><label for="authName">Jméno</label><input class="form-input" id="authName" name="name" autocomplete="name" placeholder="Tvoje jméno"></div>
+          <div class="form-group"><label for="authEmail">E-mail</label><input class="form-input" id="authEmail" name="email" type="email" autocomplete="email" required placeholder="vas@email.cz"></div>
+          <div class="form-group"><label for="authPassword">Heslo</label><input class="form-input" id="authPassword" name="password" type="password" minlength="10" autocomplete="current-password" required placeholder="Minimálně 10 znaků"></div>
+          <button class="button" id="authSubmitBtn" type="submit"><span class="btn-text" id="authSubmitText">Přihlásit se</span></button>
+          <div class="account-message" id="authMessage" aria-live="polite"></div>
+        </form>
+        <p class="wheel-note">Účet zatím používá přihlášení e-mailem a heslem bez e-mailového ověření. Použij heslo, které nikde jinde nepoužíváš.</p>
+      </div>
+      <div class="account-profile" id="accountProfile">
+        <div class="account-user"><strong id="profileName">Zákazník</strong><small id="profileEmail"></small></div>
+        <div class="reward-progress">
+          <div class="reward-progress-top"><span>DOUPY Rewards</span><strong id="rewardProgressText">0 / 10 dokončených</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="rewardProgressFill"></div></div>
+          <p class="wheel-note" id="rewardProgressHint" style="margin-top:9px">Za každých 10 dokončených tetování získáš zatočení kolem štěstí.</p>
+        </div>
+        <button class="button reward-spin-btn" id="openWheelBtn" type="button" disabled><span class="btn-text" id="spinButtonText">Zatím nemáš zatočení</span></button>
+        <h3 style="font-size:1rem;margin:10px 0 8px">Tvoje rezervace</h3>
+        <div class="reward-list" id="bookingHistory"><div class="wheel-note">Načítám rezervace…</div></div>
+        <h3 style="font-size:1rem;margin:18px 0 8px">Tvoje odměny</h3>
+        <div class="reward-list" id="rewardList"><div class="wheel-note">Načítám odměny…</div></div>
+        <button class="button button-secondary" type="button" id="logoutBtn" style="width:100%;margin-top:16px"><span class="btn-text">Odhlásit se</span></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="wheel-modal" id="wheelModal" aria-hidden="true">
+    <button class="modal-close" type="button" id="closeWheelBtn" aria-label="Zavřít">✖</button>
+    <section class="wheel-card">
+      <h2 class="account-heading">Kolo štěstí</h2>
+      <p class="account-sub">Jedno zatočení za každých 10 dokončených tetování.</p>
+      <div class="wheel-wrap"><div class="wheel-pointer"></div><div class="wheel-disc" id="wheelDisc"><div class="wheel-center">DOUPY</div></div></div>
+      <div class="wheel-result" id="wheelResult">Jsi připravený?</div>
+      <div class="wheel-odds"><span>10 % sleva <b>40 %</b></span><span>15 % sleva <b>25 %</b></span><span>20 % sleva <b>15 %</b></span><span>Kredit 500 Kč <b>10 %</b></span><span>Malý motiv do 1 000 Kč <b>7 %</b></span><span>Tetování do 1 500 Kč <b>3 %</b></span></div>
+      <button class="button" id="spinNowBtn" type="button"><span class="btn-text">Roztočit kolo</span></button>
+      <p class="wheel-note">Výsledek určuje server a po zatočení se uloží k tvému účtu. Slevy a kredity je možné uplatnit při další rezervaci; nelze je směnit za hotovost ani kombinovat. Odměna za tetování zdarma je omezena hodnotou uvedenou u výhry.</p>
+    </section>
+  </div>
+
   <!-- Year picker modal -->
   <div class="year-modal" id="yearModal" aria-hidden="true">
     <button class="modal-close" type="button" id="closeYearBtn" aria-label="Zavřít">✖</button>
@@ -788,6 +894,158 @@
     const lbClose = document.getElementById('lbClose');
     const lbPrev = document.getElementById('lbPrev');
     const lbNext = document.getElementById('lbNext');
+
+
+    // --- Customer accounts and DOUPY Rewards ---
+    const accountModal = document.getElementById('accountModal');
+    const openAccountBtn = document.getElementById('openAccountBtn');
+    const closeAccountBtn = document.getElementById('closeAccountBtn');
+    const authPanel = document.getElementById('authPanel');
+    const accountProfile = document.getElementById('accountProfile');
+    const authForm = document.getElementById('authForm');
+    const authMessage = document.getElementById('authMessage');
+    const authNameGroup = document.getElementById('authNameGroup');
+    const authName = document.getElementById('authName');
+    const authEmail = document.getElementById('authEmail');
+    const authPassword = document.getElementById('authPassword');
+    const authSubmitText = document.getElementById('authSubmitText');
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const wheelModal = document.getElementById('wheelModal');
+    const wheelDisc = document.getElementById('wheelDisc');
+    const wheelResult = document.getElementById('wheelResult');
+    const spinNowBtn = document.getElementById('spinNowBtn');
+    const openWheelBtn = document.getElementById('openWheelBtn');
+    let authMode = 'login';
+    let authToken = localStorage.getItem('doupy_customer_token') || '';
+    let accountOverview = null;
+    let wheelBusy = false;
+
+    function setAuthMode(mode){
+      authMode = mode;
+      const registering = mode === 'register';
+      authNameGroup.hidden = !registering;
+      authName.required = registering;
+      authPassword.autocomplete = registering ? 'new-password' : 'current-password';
+      authPassword.minLength = registering ? 10 : 1;
+      authSubmitText.textContent = registering ? 'Vytvořit účet' : 'Přihlásit se';
+      loginTab.classList.toggle('active', !registering);
+      registerTab.classList.toggle('active', registering);
+      authMessage.textContent = '';
+      authMessage.className = 'account-message';
+    }
+    function openAccount(){
+      accountModal.classList.add('is-open'); accountModal.setAttribute('aria-hidden','false'); lockScroll();
+      if(authToken) loadAccount();
+    }
+    function closeAccount(){ accountModal.classList.remove('is-open'); accountModal.setAttribute('aria-hidden','true'); unlockScroll(); }
+    function showAuth(){ authPanel.style.display='block'; accountProfile.classList.remove('visible'); }
+    function showProfile(){ authPanel.style.display='none'; accountProfile.classList.add('visible'); }
+    function setAuthMessage(message, type=''){ authMessage.textContent=message; authMessage.className=`account-message ${type}`; }
+    async function api(path, options={}){
+      const headers={...(options.headers||{})};
+      if(authToken) headers.Authorization=`Bearer ${authToken}`;
+      if(options.body && !headers['Content-Type']) headers['Content-Type']='application/json';
+      const response=await fetch(`${WORKER_URL}${path}`,{...options,headers});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok || !data.ok) throw new Error(data.error || 'Požadavek se nepodařilo dokončit.');
+      return data;
+    }
+    async function loadAccount(){
+      showProfile();
+      document.getElementById('profileName').classList.add('skeleton');
+      document.getElementById('profileEmail').classList.add('skeleton');
+      try{
+        accountOverview=await api('/auth/me');
+        renderAccount(accountOverview);
+      }catch(error){
+        authToken=''; localStorage.removeItem('doupy_customer_token'); accountOverview=null; showAuth();
+        setAuthMessage('Přihlášení vypršelo. Přihlas se znovu.','error');
+      }
+    }
+    function renderAccount(data){
+      const a=data.account;
+      document.getElementById('profileName').classList.remove('skeleton');
+      document.getElementById('profileEmail').classList.remove('skeleton');
+      document.getElementById('profileName').textContent=a.name;
+      document.getElementById('profileEmail').textContent=a.email;
+      if(!document.getElementById('name').value)document.getElementById('name').value=a.name;
+      if(!document.getElementById('email').value)document.getElementById('email').value=a.email;
+      const progress=Math.max(0,Math.min(9,Number(data.progress)||0));
+      document.getElementById('rewardProgressText').textContent=`${progress} / 10 dokončených`;
+      document.getElementById('rewardProgressFill').style.width=`${progress*10}%`;
+      document.getElementById('rewardProgressHint').textContent=data.spinsAvailable>0?`Máš ${data.spinsAvailable} zatočení připravené!`:`Do dalšího zatočení zbývá ${10-progress} dokončených ${10-progress===1?'tetování':'tetování'}.`;
+      openWheelBtn.disabled=data.spinsAvailable<1;
+      document.getElementById('spinButtonText').textContent=data.spinsAvailable>0?`Otevřít kolo štěstí (${data.spinsAvailable})`:'Zatím nemáš zatočení';
+      const history=document.getElementById('bookingHistory');history.innerHTML='';
+      if(!data.bookings || !data.bookings.length){history.innerHTML='<div class="wheel-note">Zatím tu nemáš žádné rezervace vytvořené po přihlášení.</div>';}
+      else data.bookings.forEach(item=>{
+        const row=document.createElement('div');row.className='reward-item';
+        const date=new Date(item.start_ms).toLocaleString('cs-CZ',{dateStyle:'medium',timeStyle:'short'});
+        const left=document.createElement('div');const title=document.createElement('strong');title.textContent=date;const sub=document.createElement('small');sub.textContent=item.status==='completed'?'Dokončeno':item.status==='booked'?'Potvrzeno v kalendáři':'Ve zpracování';left.append(title,sub);
+        const id=document.createElement('span');id.className='reward-code';id.textContent=item.status==='completed'?'Hotovo':'Rezervace';row.append(left,id);history.appendChild(row);
+      });
+      const list=document.getElementById('rewardList'); list.innerHTML='';
+      if(!data.rewards.length){list.innerHTML='<div class="wheel-note">Zatím tu nemáš žádné odměny. První zatočení získáš po 10 dokončených tetováních.</div>';return;}
+      data.rewards.forEach(item=>{
+        const row=document.createElement('div');row.className='reward-item';
+        const left=document.createElement('div');const title=document.createElement('strong');title.textContent=item.prize_label;const sub=document.createElement('small');sub.textContent=item.status==='available'?'Připraveno k uplatnění':'Uplatněno';left.append(title,sub);
+        const code=document.createElement('span');code.className='reward-code';code.textContent=item.code;row.append(left,code);list.appendChild(row);
+      });
+    }
+    loginTab.addEventListener('click',()=>setAuthMode('login'));
+    registerTab.addEventListener('click',()=>setAuthMode('register'));
+    openAccountBtn.addEventListener('click',openAccount);
+    closeAccountBtn.addEventListener('click',closeAccount);
+    accountModal.addEventListener('click',e=>{if(e.target===accountModal)closeAccount();});
+    authForm.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const button=document.getElementById('authSubmitBtn');button.disabled=true;authSubmitText.textContent='Chvilku…';setAuthMessage('');
+      try{
+        const payload={email:authEmail.value.trim(),password:authPassword.value};
+        if(authMode==='register')payload.name=authName.value.trim();
+        const data=await api(authMode==='register'?'/auth/register':'/auth/login',{method:'POST',body:JSON.stringify(payload)});
+        authToken=data.token;localStorage.setItem('doupy_customer_token',authToken);
+        if(data.account){document.getElementById('name').value=data.account.name;document.getElementById('email').value=data.account.email;}
+        authForm.reset();await loadAccount();
+      }catch(error){setAuthMessage(error.message,'error');}
+      finally{button.disabled=false;authSubmitText.textContent=authMode==='register'?'Vytvořit účet':'Přihlásit se';}
+    });
+    document.getElementById('logoutBtn').addEventListener('click',async()=>{
+      try{await api('/auth/logout',{method:'POST'});}catch(e){}
+      authToken='';localStorage.removeItem('doupy_customer_token');accountOverview=null;showAuth();setAuthMode('login');
+    });
+    function openWheel(){wheelModal.classList.add('is-open');wheelModal.setAttribute('aria-hidden','false');wheelResult.textContent='Jsi připravený?';wheelDisc.style.transform='rotate(0deg)';spinNowBtn.querySelector('.btn-text').textContent='Roztočit kolo';}
+    function closeWheel(){wheelModal.classList.remove('is-open');wheelModal.setAttribute('aria-hidden','true');}
+    openWheelBtn.addEventListener('click',()=>{if(!openWheelBtn.disabled)openWheel();});
+    document.getElementById('closeWheelBtn').addEventListener('click',closeWheel);
+    wheelModal.addEventListener('click',e=>{if(e.target===wheelModal)closeWheel();});
+    spinNowBtn.addEventListener('click',async()=>{
+      if(wheelBusy)return;
+      if(spinNowBtn.querySelector('.btn-text').textContent==='Hotovo'){closeWheel();return;}wheelBusy=true;spinNowBtn.disabled=true;spinNowBtn.querySelector('.btn-text').textContent='Losuji…';wheelResult.textContent='Kolo se roztáčí…';
+      try{
+        // Server atomically consumes one available spin and returns the persisted result.
+        const data=await api('/rewards/spin',{method:'POST',body:'{}'});
+        const centers={discount10:72,discount15:189,discount20:261,credit500:306,mini1000:336.6,free1500:354.6};
+        const target=centers[data.reward.prize_id] ?? 180;
+        const rotations=6*360+(360-target);
+        wheelDisc.style.transform=`rotate(${rotations}deg)`;
+        await new Promise(resolve=>setTimeout(resolve,4350));
+        wheelResult.textContent=`Vyhráváš: ${data.reward.prize_label}`;
+        await loadAccount();
+      }catch(error){wheelResult.textContent=error.message;}
+      finally{wheelBusy=false;spinNowBtn.disabled=false;spinNowBtn.querySelector('.btn-text').textContent='Hotovo';}
+    });
+    authForm.querySelectorAll('input[required]').forEach(field=>{
+      const updateAuthTick=()=>{
+        let tick=field.parentElement.querySelector('.instant-tick');
+        const valid=field.checkValidity() && String(field.value||'').trim().length>0;
+        if(valid && !tick){tick=document.createElement('span');tick.className='instant-tick';tick.textContent='✓';field.insertAdjacentElement('afterend',tick);}
+        if(!valid && tick)tick.remove();
+      };
+      field.addEventListener('input',updateAuthTick);field.addEventListener('change',updateAuthTick);
+    });
+    if(authToken){showProfile();}
 
     let currentIndex = 0;
     let touchStartX = 0;
@@ -922,7 +1180,7 @@
       }
 
       const token = ++slotsRequestToken;
-      slotsContainer.innerHTML = '<span class="slots-hint">Načítám volné časy...</span>';
+      slotsContainer.innerHTML = '<span class="slots-hint skeleton" style="display:block;width:180px;height:22px">Načítám volné časy...</span><span class="slots-hint skeleton" style="display:block;width:110px;height:22px"> </span><span class="slots-hint skeleton" style="display:block;width:130px;height:22px"> </span>';
 
       try {
         const url = `${WORKER_URL}/availability?date=${encodeURIComponent(date)}&durationMinutes=${encodeURIComponent(duration)}`;
@@ -992,6 +1250,17 @@
 
     bookingDateInput.addEventListener('change', loadAvailableSlots);
     durationSelect.addEventListener('change', loadAvailableSlots);
+    // Tiny inline confirmation tick for completed required fields.
+    bookingForm.querySelectorAll('input[required], textarea[required]').forEach(field=>{
+      const updateTick=()=>{
+        const group=field.closest('.form-group');if(!group)return;
+        let tick=group.querySelector('.instant-tick');
+        const valid=field.checkValidity() && String(field.value||'').trim().length>0;
+        if(valid && !tick){tick=document.createElement('span');tick.className='instant-tick';tick.textContent='✓';field.insertAdjacentElement('afterend',tick);}
+        if(!valid && tick)tick.remove();
+      };
+      field.addEventListener('input',updateTick);field.addEventListener('change',updateTick);
+    });
 
     // Odeslání rezervace do Cloudflare Workeru (+ notifikace přes Web3Forms)
     bookingForm.addEventListener('submit', async function(e) {
@@ -1020,7 +1289,7 @@
       try {
         const workerResp = await fetch(`${WORKER_URL}/book`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...(authToken ? { 'Authorization': `Bearer ${authToken}` } : {}) },
           body: JSON.stringify({
             name,
             email,
@@ -1114,6 +1383,8 @@
         else if (galleryModal.classList.contains('is-open')) backToYearPicker();
         else if (priceModal.classList.contains('is-open')) closePrice();
         else if (bookingModal.classList.contains('is-open')) closeBooking();
+        else if (wheelModal.classList.contains('is-open')) closeWheel();
+        else if (accountModal.classList.contains('is-open')) closeAccount();
         else if (yearModal.classList.contains('is-open')) closeYearPicker();
       }
       if (!lightbox.classList.contains('is-open')) return;
