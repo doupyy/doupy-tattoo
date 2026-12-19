@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DOUPY – správa</title>
+<style>
+  :root{
+    --bg:#05090f; --surface:#0c1522; --surface-2:#111e30; --line:rgba(255,255,255,.09);
+    --text:#e9f1fa; --muted:rgba(233,241,250,.62);
+    --accent:#0088ff; --accent-2:#33ccff; --ok:#27c982; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+  .wrap{width:min(760px,100%);margin:0 auto;padding:22px 16px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+  h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:.01em}
+  h2{font-size:1rem;margin:26px 0 10px;font-weight:700}
+  .muted{color:var(--muted);font-size:.9rem}
+  .hidden{display:none!important}
+
+  .btn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--text);
+    font:inherit;font-weight:700;padding:10px 16px;border-radius:12px;cursor:pointer;
+    transition:transform 80ms ease,background .15s ease,border-color .15s ease}
+  .btn:hover:not(:disabled){border-color:rgba(51,204,255,.5)}
+  .btn:active:not(:disabled){transform:scale(.94)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#0a6fd0);border-color:transparent}
+  .btn.done{background:rgba(39,201,130,.14);border-color:rgba(39,201,130,.5);color:#8ff0c3}
+  .btn.small{padding:8px 13px;font-size:.88rem}
+  :focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  input[type=password],input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg);color:var(--text);font:inherit}
+  input[type=password]:focus,input[type=text]:focus{outline:none;border-color:var(--accent-2)}
+  .check{display:flex;align-items:center;gap:8px;margin:14px 0 18px;font-weight:400;color:var(--muted);cursor:pointer}
+  .msg{min-height:1.4em;margin-top:12px;font-size:.92rem}
+  .msg.error{color:var(--bad)} .msg.ok{color:var(--ok)}
+
+  .tabs{display:flex;gap:6px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;width:fit-content}
+  .tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;
+    padding:9px 18px;border-radius:10px;cursor:pointer;transition:transform 80ms ease,background .15s ease}
+  .tab:active{transform:scale(.95)}
+  .tab[aria-selected=true]{background:var(--surface-2);color:var(--text)}
+
+  .list{display:grid;gap:10px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .row .info{min-width:0;flex:1 1 220px}
+  .row strong{display:block;overflow-wrap:anywhere}
+  .row small{display:block;color:var(--muted);overflow-wrap:anywhere}
+  .badge{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:700;border:1px solid var(--line)}
+  .badge.yes{color:#8ff0c3;border-color:rgba(39,201,130,.45);background:rgba(39,201,130,.1)}
+  .badge.no{color:var(--muted)}
+  .code{font-family:ui-monospace,Consolas,monospace;color:var(--accent-2);font-weight:700;overflow-wrap:anywhere}
+  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .confirm-text{font-size:.9rem;color:var(--muted)}
+
+  .redeem{display:flex;gap:8px;flex-wrap:wrap}
+  .redeem input{flex:1 1 200px}
+  .chips{display:flex;gap:6px;margin:14px 0 10px}
+  .chip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;
+    padding:6px 13px;border-radius:99px;cursor:pointer;transition:transform 80ms ease}
+  .chip:active{transform:scale(.94)}
+  .chip[aria-pressed=true]{color:var(--text);border-color:var(--accent-2);background:rgba(51,204,255,.1)}
+
+  .skeleton{position:relative;overflow:hidden;height:70px;border-radius:14px;background:rgba(255,255,255,.06)}
+  .skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);animation:shimmer 1.15s infinite}
+  @keyframes shimmer{100%{transform:translateX(100%)}}
+  .empty{padding:18px;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:14px}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;background:var(--surface-2);
+    border:1px solid var(--line);font-weight:600;transition:opacity .2s ease,transform .2s ease;z-index:10}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.error{border-color:rgba(255,107,107,.6)} .toast.ok{border-color:rgba(39,201,130,.6)}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>DOUPY – správa</h1>
+    <button class="btn small hidden" id="logoutBtn" type="button">Odhlásit se</button>
+  </header>
+
+  <!-- Přihlášení -->
+  <section class="card" id="loginView">
+    <form id="loginForm" autocomplete="off">
+      <label for="secretInput">Administrátorské heslo</label>
+      <input type="password" id="secretInput" required autocomplete="current-password">
+      <label class="check"><input type="checkbox" id="rememberInput"> Zůstat přihlášený na tomto zařízení</label>
+      <button class="btn primary" id="loginBtn" type="submit">Přihlásit se</button>
+      <div class="msg" id="loginMsg" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- Správa -->
+  <main class="hidden" id="adminView">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabBookings" aria-selected="true" type="button">Rezervace</button>
+      <button class="tab" role="tab" id="tabRewards" aria-selected="false" type="button">Odměny</button>
+    </div>
+
+    <section id="bookingsView">
+      <h2>Čeká na dokončení</h2>
+      <p class="muted" style="margin-top:-4px">Termín už začal a tetování ještě není označené jako dokončené.</p>
+      <div class="list" id="pastList"></div>
+      <h2>Nadcházející</h2>
+      <div class="list" id="futureList"></div>
+    </section>
+
+    <section class="hidden" id="rewardsView">
+      <h2>Uplatnit kód odměny</h2>
+      <form class="redeem" id="redeemForm" autocomplete="off">
+        <input type="text" id="codeInput" placeholder="DOUPY-XXXXXXX" aria-label="Kód odměny" autocapitalize="characters" spellcheck="false">
+        <button class="btn primary" id="redeemBtn" type="submit">Uplatnit kód</button>
+      </form>
+      <div class="chips">
+        <button class="chip" id="chipAvailable" type="button" aria-pressed="true">K uplatnění</button>
+        <button class="chip" id="chipRedeemed" type="button" aria-pressed="false">Uplatněné</button>
+      </div>
+      <div class="list" id="rewardList"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const WORKER_URL = 'https://doupy-tattoo-booking.doupytattoo-api.workers.dev';
+  const KEY = 'doupy_admin_secret';
+  const $ = id => document.getElementById(id);
+  let secret = sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || '';
+  let bookings = [], rewards = [], rewardFilter = 'available';
+
+  function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') node.className = v; else if (k === 'text') node.textContent = v;
+      else if (k.startsWith('on')) node.addEventListener(k.slice(2), v); else node.setAttribute(k, v);
+    }
+    for (const c of children.flat()) if (c != null) node.append(c);
+    return node;
+  }
+  let toastTimer;
+  function toast(text, type = '') {
+    const t = $('toast'); t.textContent = text; t.className = `toast show ${type}`;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3800);
+  }
+
+  class AuthError extends Error {}
+  async function api(path, options = {}) {
+    const response = await fetch(WORKER_URL + path, {
+      ...options,
+      headers: { 'X-Admin-Secret': secret, ...(options.body ? { 'Content-Type': 'application/json' } : {}) },
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.status === 401) throw new AuthError(data.error || 'Neplatné heslo.');
+    if (!response.ok || !data.ok) throw new Error(data.error || 'Požadavek se nepodařilo dokončit.');
+    return data;
+  }
+
+  function showLogin(message = '') {
+    secret = ''; sessionStorage.removeItem(KEY); localStorage.removeItem(KEY);
+    $('adminView').classList.add('hidden'); $('logoutBtn').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+    const m = $('loginMsg'); m.textContent = message; m.className = 'msg' + (message ? ' error' : '');
+  }
+  function showAdmin() {
+    $('loginView').classList.add('hidden'); $('adminView').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+  }
+  function handleError(error) {
+    if (error instanceof AuthError) showLogin('Přihlášení se nezdařilo. Zadej heslo znovu.');
+    else toast(error.message, 'error');
+  }
+
+  function skeletons(container, n = 3) {
+    container.replaceChildren(...Array.from({ length: n }, () => el('div', { class: 'skeleton' })));
+  }
+  const fmt = ms => new Date(ms).toLocaleString('cs-CZ', { timeZone: 'Europe/Prague', weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  /* Tlačítko s potvrzením přímo v řádku (žádná vyskakovací okna). */
+  function confirmButton(label, question, confirmLabel, onConfirm, extraClass = 'done') {
+    const holder = el('div', { class: 'actions' });
+    const reset = () => holder.replaceChildren(start);
+    const start = el('button', { class: `btn small ${extraClass}`, type: 'button', text: label, onclick: () => {
+      const yes = el('button', { class: 'btn small primary', type: 'button', text: confirmLabel, onclick: async () => {
+        yes.disabled = true; back.disabled = true; yes.textContent = 'Ukládám…';
+        try { await onConfirm(); } catch (e) { handleError(e); reset(); }
+      } });
+      const back = el('button', { class: 'btn small', type: 'button', text: 'Zpět', onclick: reset });
+      holder.replaceChildren(el('span', { class: 'confirm-text', text: question }), yes, back);
+    } });
+    holder.append(start);
+    return holder;
+  }
+
+  /* Rezervace */
+  async function loadBookings() {
+    skeletons($('pastList')); skeletons($('futureList'), 2);
+    try { bookings = (await api('/admin/bookings')).bookings || []; renderBookings(); }
+    catch (e) { handleError(e); }
+  }
+  function renderBookings() {
+    const now = Date.now();
+    const past = bookings.filter(b => b.start_ms <= now), future = bookings.filter(b => b.start_ms > now);
+    $('pastList').replaceChildren(...(past.length ? past.map(b => bookingRow(b, true))
+      : [el('div', { class: 'empty', text: 'Nic nečeká na dokončení.' })]));
+    $('futureList').replaceChildren(...(future.length ? future.map(b => bookingRow(b, false))
+      : [el('div', { class: 'empty', text: 'Žádné nadcházející rezervace.' })]));
+  }
+  function bookingRow(b, canComplete) {
+    const hasAccount = Number(b.has_account) === 1;
+    const info = el('div', { class: 'info' },
+      el('strong', { text: fmt(b.start_ms) }),
+      el('small', { text: b.customer_name || 'Bez jména' }),
+      el('small', { text: b.customer_email || '' }),
+      el('span', { class: `badge ${hasAccount ? 'yes' : 'no'}`, text: hasAccount ? 'Má účet – započítá se do odměn' : 'Bez účtu – nezapočítá se' }));
+    const action = canComplete
+      ? confirmButton('Dokončeno', 'Tetování je hotové?', 'Ano, dokončeno', async () => {
+          const r = await api('/admin/complete-booking', { method: 'POST', body: JSON.stringify({ bookingId: b.id }) });
+          toast(r.message || 'Rezervace dokončena.', 'ok');
+          bookings = bookings.filter(x => x.id !== b.id); renderBookings();
+        })
+      : el('span', { class: 'confirm-text', text: 'Půjde dokončit po začátku termínu.' });
+    return el('div', { class: 'row' }, info, action);
+  }
+
+  /* Odměny */
+  async function loadRewards() {
+    skeletons($('rewardList'));
+    try { rewards = (await api('/admin/rewards')).rewards || []; renderRewards(); }
+    catch (e) { handleError(e); }
+  }
+  function renderRewards() {
+    const shown = rewards.filter(r => (rewardFilter === 'available') === (r.status === 'available'));
+    $('rewardList').replaceChildren(...(shown.length ? shown.map(rewardRow)
+      : [el('div', { class: 'empty', text: rewardFilter === 'available' ? 'Žádné odměny k uplatnění.' : 'Zatím nic uplatněno.' })]));
+  }
+  function rewardRow(r) {
+    const info = el('div', { class: 'info' },
+      el('strong', { text: r.prize_label }),
+      el('small', { text: `${r.name} · ${r.email}` }),
+      el('span', { class: 'code', text: r.code }));
+    const action = r.status === 'available'
+      ? confirmButton('Uplatnit', 'Uplatnit tento kód?', 'Ano, uplatnit', async () => {
+          await api('/admin/redeem-reward', { method: 'POST', body: JSON.stringify({ code: r.code }) });
+          toast(`Kód ${r.code} uplatněn.`, 'ok'); await loadRewards();
+        }, '')
+      : el('span', { class: 'badge no', text: 'Uplatněno' });
+    return el('div', { class: 'row' }, info, action);
+  }
+
+  /* Události */
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('loginBtn'); btn.disabled = true; btn.textContent = 'Ověřuji…';
+    secret = $('secretInput').value;
+    try {
+      await api('/admin/bookings');
+      (($('rememberInput').checked) ? localStorage : sessionStorage).setItem(KEY, secret);
+      $('secretInput').value = ''; showAdmin(); loadBookings();
+    } catch (error) {
+      showLogin(error instanceof AuthError ? 'Heslo není správné.' : error.message);
+    } finally { btn.disabled = false; btn.textContent = 'Přihlásit se'; }
+  });
+  $('logoutBtn').addEventListener('click', () => showLogin());
+
+  function selectTab(name) {
+    const isBookings = name === 'bookings';
+    $('tabBookings').setAttribute('aria-selected', isBookings); $('tabRewards').setAttribute('aria-selected', !isBookings);
+    $('bookingsView').classList.toggle('hidden', !isBookings); $('rewardsView').classList.toggle('hidden', isBookings);
+    isBookings ? loadBookings() : loadRewards();
+  }
+  $('tabBookings').addEventListener('click', () => selectTab('bookings'));
+  $('tabRewards').addEventListener('click', () => selectTab('rewards'));
+
+  function setFilter(f) {
+    rewardFilter = f;
+    $('chipAvailable').setAttribute('aria-pressed', f === 'available'); $('chipRedeemed').setAttribute('aria-pressed', f === 'redeemed');
+    renderRewards();
+  }
+  $('chipAvailable').addEventListener('click', () => setFilter('available'));
+  $('chipRedeemed').addEventListener('click', () => setFilter('redeemed'));
+
+  $('redeemForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const code = $('codeInput').value.trim().toUpperCase(); if (!code) return;
+    const btn = $('redeemBtn'); btn.disabled = true;
+    try {
+      const r = await api('/admin/redeem-reward', { method: 'POST', body: JSON.stringify({ code }) });
+      toast(`Uplatněno: ${r.reward.prize_label}`, 'ok'); $('codeInput').value = ''; await loadRewards();
+    } catch (error) { handleError(error); }
+    finally { btn.disabled = false; }
+  });
+
+  if (secret) { showAdmin(); loadBookings(); } else showLogin();
+})();
+</script>
+</body>
+</html>
