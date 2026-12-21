@@ -620,6 +620,26 @@
     .skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shimmer 1.15s infinite}
     @keyframes shimmer{100%{transform:translateX(100%)}}
     @keyframes modalFade{from{opacity:0}to{opacity:1}}
+    .promo-modal{position:fixed;inset:0;display:none;z-index:9300;background:rgba(0,0,0,.78);padding:20px 14px;overflow:auto;backdrop-filter:blur(8px)}
+    .promo-modal.is-open{display:flex;animation:modalFade .25s ease both}
+    .promo-card{position:relative;width:min(480px,100%);margin:auto;padding:30px 22px 22px;border-radius:22px;background:rgba(5,10,16,.96);border:1px solid rgba(51,204,255,.24);box-shadow:0 18px 70px rgba(0,0,0,.55),0 0 36px rgba(0,136,255,.14);text-align:center;animation:promoRise .34s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes promoRise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+    .promo-card:focus{outline:none}
+    .promo-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.07);cursor:pointer;display:grid;place-items:center;transition:transform 80ms ease,background .15s ease}
+    .promo-close:hover{background:rgba(255,255,255,.14)}.promo-close:active{transform:scale(.9)}
+    .promo-close:focus-visible{outline:2px solid #66e0ff;outline-offset:2px}
+    .promo-close svg{width:16px;height:16px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round}
+    .promo-pill{display:inline-block;padding:5px 13px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.16em;color:#62d8ff;background:rgba(0,136,255,.14);border:1px solid rgba(51,204,255,.35);margin-bottom:14px}
+    .promo-title{font-size:1.75rem;line-height:1.15;margin:0 0 8px;font-weight:800}
+    .promo-lead{color:rgba(255,255,255,.72);font-size:.95rem;line-height:1.6;margin:0 auto 18px;max-width:38ch}
+    .promo-steps{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none;text-align:left;counter-reset:promo}
+    .promo-steps li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045);font-size:.92rem;counter-increment:promo}
+    .promo-steps li::before{content:counter(promo);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;background:linear-gradient(135deg,#0088ff,#33ccff);color:#04101c}
+    .promo-warn{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:12px;background:rgba(255,179,71,.08);border:1px solid rgba(255,179,71,.34);color:#ffd9a0;font-size:.88rem;line-height:1.5;margin-bottom:18px}
+    .promo-warn svg{flex:none;width:18px;height:18px;margin-top:2px;stroke:#ffb347;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .promo-actions{display:flex;flex-direction:column;gap:8px}.promo-actions .button{width:100%}
+    .promo-foot{margin:14px 0 0;color:rgba(255,255,255,.5);font-size:.8rem}
+    @media(prefers-reduced-motion:reduce){.promo-card,.promo-modal.is-open{animation:none}}
     button,.button,.slot-btn{ -webkit-tap-highlight-color:transparent; }
     .button:active:not(:disabled),.slot-btn:active,.modal-close:active,.modal-back:active,.lb-btn:active,.account-tab:active{transform:scale(.94)!important;transition:transform 80ms ease!important}
     .button:focus-visible,.slot-btn:focus-visible,.account-trigger:focus-visible{outline:2px solid #66e0ff;outline-offset:3px}
@@ -814,6 +834,29 @@
         <div class="reward-list" id="rewardList"><div class="wheel-note">Načítám odměny…</div></div>
         <button class="button button-secondary" type="button" id="logoutBtn" style="width:100%;margin-top:16px"><span class="btn-text">Odhlásit se</span></button>
       </div>
+    </section>
+  </div>
+
+  <div class="promo-modal" id="promoModal" aria-hidden="true">
+    <section class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle" tabindex="-1">
+      <button class="promo-close" type="button" id="closePromoBtn" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="promo-pill">NOVINKA</span>
+      <h2 class="promo-title" id="promoTitle">DOUPY Rewards</h2>
+      <p class="promo-lead">Zákaznický účet s věrnostním programem. Každé dokončené tetování vás posune blíž ke kolu štěstí, kde můžete vyhrát slevu, kredit nebo dokonce tetování zdarma.</p>
+      <ol class="promo-steps">
+        <li>Vytvořte si zákaznický účet</li>
+        <li>Rezervujte termíny přihlášení</li>
+        <li>Po 10 dokončených termínech zatočíte kolem štěstí</li>
+      </ol>
+      <div class="promo-warn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>
+        <span><b>Důležité:</b> termíny rezervované bez přihlášení se do programu nezapočítávají.</span>
+      </div>
+      <div class="promo-actions">
+        <button class="button" id="promoCta" type="button"><span class="btn-text">Vytvořit účet</span></button>
+        <button class="button button-secondary" id="promoLater" type="button"><span class="btn-text">Později</span></button>
+      </div>
+      <p class="promo-foot">Čím častěji se vracíte, tím víc zatočení získáte. Děkujeme, že jste součástí DOUPY Tattoo.</p>
     </section>
   </div>
 
@@ -1130,6 +1173,30 @@
       try{setAvatarMessage('Zpracovávám fotku…');await saveAvatar({type:'photo',data:await photoToJpeg(file)});}
       catch(error){setAvatarMessage(error.message,'error');}
     });
+    /* ---------- Upozornění na DOUPY Rewards ---------- */
+    const promoModal=document.getElementById('promoModal'),PROMO_KEY='doupy_rewards_promo_v1';
+    let promoReturnFocus=null;
+    function openPromo(){
+      promoReturnFocus=document.activeElement;
+      promoModal.classList.add('is-open');promoModal.setAttribute('aria-hidden','false');lockScroll();
+      promoModal.querySelector('.promo-card').focus({preventScroll:true});
+    }
+    function closePromo(){
+      if(!promoModal.classList.contains('is-open'))return;
+      promoModal.classList.remove('is-open');promoModal.setAttribute('aria-hidden','true');unlockScroll();
+      try{localStorage.setItem(PROMO_KEY,'1');}catch(e){}
+      if(promoReturnFocus&&promoReturnFocus.focus)promoReturnFocus.focus({preventScroll:true});
+    }
+    document.getElementById('closePromoBtn').addEventListener('click',closePromo);
+    document.getElementById('promoLater').addEventListener('click',closePromo);
+    document.getElementById('promoCta').addEventListener('click',()=>{closePromo();setAuthMode('register');openAccount();});
+    promoModal.addEventListener('click',e=>{if(e.target===promoModal)closePromo();});
+    setTimeout(()=>{
+      let seen=false;try{seen=localStorage.getItem(PROMO_KEY)==='1';}catch(e){}
+      const force=/[?&]promo(?:[=&]|$)/.test(location.search);
+      if((force||(!seen&&!authToken))&&!document.querySelector('.is-open'))openPromo();
+    },1300);
+
     function openWheel(){wheelModal.classList.add('is-open');wheelModal.setAttribute('aria-hidden','false');wheelResult.textContent='Jsi připravený?';wheelDisc.style.transform='rotate(0deg)';spinNowBtn.querySelector('.btn-text').textContent='Roztočit kolo';}
     function closeWheel(){wheelModal.classList.remove('is-open');wheelModal.setAttribute('aria-hidden','true');}
     openWheelBtn.addEventListener('click',()=>{if(!openWheelBtn.disabled)openWheel();});
@@ -1495,7 +1562,8 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (lightbox.classList.contains('is-open')) closeLightbox();
+        if (promoModal.classList.contains('is-open')) closePromo();
+        else if (lightbox.classList.contains('is-open')) closeLightbox();
         else if (galleryModal.classList.contains('is-open')) backToYearPicker();
         else if (priceModal.classList.contains('is-open')) closePrice();
         else if (bookingModal.classList.contains('is-open')) closeBooking();
