@@ -137,6 +137,13 @@
         <button class="chip" id="chipRedeemed" type="button" aria-pressed="false">Uplatněné</button>
       </div>
       <div class="list" id="rewardList"></div>
+      <h2>Zapomenuté heslo</h2>
+      <p class="muted">Nejdřív ověř, že píše opravdu majitel účtu (z jeho e-mailu nebo IG). Dočasné heslo mu pošli a ať si ho změní.</p>
+      <form class="redeem" id="resetForm" autocomplete="off">
+        <input type="text" id="resetEmail" placeholder="E-mail zákazníka" required>
+        <button class="btn primary" type="submit">Vytvořit dočasné heslo</button>
+      </form>
+      <p id="resetResult" style="user-select:all"></p>
     </section>
   </main>
 </div>
@@ -343,6 +350,14 @@
       toast(`Uplatněno: ${r.reward.prize_label}`, 'ok'); $('codeInput').value = ''; await loadRewards();
     } catch (error) { handleError(error); }
     finally { btn.disabled = false; }
+  });
+
+  $('resetForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const data = await api('/admin/reset-password', { method: 'POST', body: JSON.stringify({ email: $('resetEmail').value }) });
+      $('resetResult').textContent = data.password;
+    } catch (error) { handleError(error); }
   });
 
   if (secret) { showAdmin(); loadBookings(); } else showLogin();
